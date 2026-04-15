@@ -1,27 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+    --primary: 0 85% 46%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 36 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 0 85% 46%;
+    --radius: 5px;
+    --ek-red: #d41920;
+    --ek-orange: #d41920;
+    --ek-yellow: #d41920;
+    --ek-dark: #1a1a1a;
+    --ek-gradient: linear-gradient(135deg, #d41920 0%, #d41920 50%, #d41920 100%);
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    @apply font-bold tracking-tight;
+  }
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #ff4444, #ff6666, #ff8888);
   }
+  .bg-ek-gradient {
+    background: var(--ek-gradient);
+  }
+  .bg-ek-red {
+    background-color: var(--ek-red);
+  }
+  .text-ek-red {
+    color: var(--ek-red);
+  }
+  .bg-ek-orange {
+    background-color: var(--ek-orange);
+  }
+  .text-ek-orange {
+    color: var(--ek-orange);
+  }
+  .bg-ek-yellow {
+    background-color: var(--ek-yellow);
+  }
+  .text-ek-yellow {
+    color: var(--ek-yellow);
+  }
+  .glass {
+    backdrop-filter: blur(16px) saturate(180%);
+    background-color: rgba(255, 255, 255, 0.95);
+  }
+  .hover-lift {
+    @apply transition-all duration-300;
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.15);
+  }
+}
+
+/* Ticker / Marquee animation */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-ticker {
+  animation: ticker 30s linear infinite;
+}
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* Banner slider */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.banner-fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Category icon hover */
+.category-icon-hover:hover .cat-icon {
+  transform: scale(1.12);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+/* Horizontal scroll snap */
+.scroll-snap-x {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.scroll-snap-x > * {
+  scroll-snap-align: start;
+}
+
+/* Hide scrollbar */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Promo Section golden text */
+.gold-text {
+  background: linear-gradient(180deg, #ffd700 0%, #ffaa00 40%, #ff8c00 70%, #ffd700 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+/* Product card EnterKomputer style */
+.ek-product-card {
+  border: 1px solid #e0e0e0;
+  border-top: 3px solid var(--ek-red);
+  transition: all 0.3s ease;
+}
+.ek-product-card:hover {
+  border-color: var(--ek-red);
+  box-shadow: 0 4px 20px rgba(212, 25, 32, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Section label (green/red tag) */
+.section-label {
+  display: inline-block;
+  padding: 6px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 16px;
+  color: white;
 }
